@@ -70,46 +70,6 @@ Como a extensão opera através de injeção direta no navegador, ela precisa se
 
 ---
 
-## 🌐 Como Subir para o GitHub (Passo a Passo)
-
-Para guardar o seu projeto de forma segura em sua conta pessoal do GitHub e compartilhá-lo com outros líderes e voluntários, siga estas etapas simples:
-
-### Passo 1: Criar o Repositório no GitHub
-1. Acesse o [GitHub](https://github.com) e entre na sua conta (ou crie uma se não tiver).
-2. No canto superior direito, clique no botão **`+`** e selecione **New repository** (Novo repositório).
-3. Dê o nome exatamente de `kerigma_wa` (ou outro nome de sua escolha).
-4. Defina como **Public** (Público) se desejar que outros possam ver e colaborar, ou **Private** (Privado) se for de uso pessoal.
-5. **⚠️ IMPORTANTE:** Deixe as opções *"Add a README file"*, *"Add .gitignore"* e *"Choose a license"* **desmarcadas** (pois nós já criamos esses arquivos para você no seu pacote).
-6. Clique no botão verde **Create repository**.
-
-### Passo 2: Subir os arquivos do seu Computador (Terminal Git)
-Abra o prompt de comando ou terminal dentro da pasta `kerigma_wa` que você extraiu no seu computador e execute os seguintes comandos sequenciais:
-
-```bash
-# 1. Inicializa o repositório Git local
-git init
-
-# 2. Adiciona todos os arquivos do Kerigma_WA para envio
-git add .
-
-# 3. Cria o primeiro commit da sua extensão estável
-git commit -m "feat: versão inicial estável do agendador Kerigma_WA"
-
-# 4. Define a ramificação principal como 'main'
-git branch -M main
-
-# 5. Vincula a pasta do seu computador ao repositório do GitHub criado
-# (Substitua "SEU-USUARIO" pelo seu nome de usuário real no GitHub)
-git remote add origin https://github.com/SEU-USUARIO/kerigma_wa.git
-
-# 6. Sobe os códigos em definitivo para o GitHub!
-git push -u origin main
-```
-
-*(Se você preferir não usar o terminal, você também pode usar a ferramenta visual **GitHub Desktop** ou simplesmente arrastar e soltar a pasta de arquivos diretamente na página do repositório no seu navegador).*
-
----
-
 ## 📜 Licença e Responsabilidade
 
 Este software é fornecido sob a licença **Apache 2.0**.
