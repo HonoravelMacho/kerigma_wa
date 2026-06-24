@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Kerigma_WA - Painel de Controle Integrado</title>
+  <style>
+    /* RESET E CONTEXTO */
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #070d19;
+      color: #e2e8f0;
+      min-width: 320px;
+    }
+    
+    /* ESTILOS DA TELA DO POPUP COMPACTO (320px) */
+    #popup-view {
+      width: 320px;
+      padding: 16px;
+      display: block;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid #1e293b;
+      padding-bottom: 12px;
+    }
+    .logo-box {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #10b981 0%, #2563eb 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      color: #0b1329;
+    }
+    .title-area h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: bold;
+      color: #ffffff;
+    }
+    .title-area p {
+      margin: 0;
+      font-size: 10px;
+      color: #94a3b8;
+    }
+    .status-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background-color: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.2);
+      color: #10b981;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      margin-bottom: 16px;
+    }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background-color: #10b981;
+      border-radius: 50%;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .stat-card {
+      background-color: #0f172a;
+      border: 1px solid #1e293b;
+      padding: 12px;
+      border-radius: 12px;
+      text-align: center;
+    }
+    .stat-val {
+      font-size: 20px;
+      font-weight: bold;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+    .stat-lbl {
+      font-size: 10px;
+      color: #94a3b8;
+    }
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: none;
+      box-sizing: border-box;
+    }
+    .btn-primary {
+      background-color: #10b981;
+      color: #070d19;
+      margin-bottom: 10px;
+    }
+    .btn-primary:hover {
+      background-color: #34d399;
+    }
+    .btn-secondary {
+      background-color: #1e293b;
+      color: #ffffff;
+      border: 1px solid #334155;
+    }
+    .btn-secondary:hover {
+      background-color: #334155;
+    }
+    .footer {
+      text-align: center;
+      font-size: 9px;
+      color: #475569;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid #1e293b;
+    }
+
+    /* ESTILOS DA TELA DO DASHBOARD EM TELA CHEIA */
+    #dashboard-view {
+      display: none;
+      padding: 24px;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    .dashboard-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #1e293b;
+      margin-bottom: 24px;
+    }
+    .grid-container {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    @media (min-width: 992px) {
+      .grid-container {
+        grid-template-columns: 1fr 1.8fr;
+      }
+    }
+    .card {
+      background-color: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .card-title {
+      font-size: 16px;
+      font-weight: bold;
+      color: #ffffff;
+      margin-top: 0;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card-title svg {
+      color: #10b981;
+    }
+    .form-group {
+      margin-bottom: 16px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: #94a3b8;
+      margin-bottom: 6px;
+    }
+    .form-control {
+      width: 100%;
+      background-color: #070d19;
+      border: 1px solid #1e293b;
+      border-radius: 8px;
+      padding: 10px 12px;
+      color: #ffffff;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-control:focus {
+      border-color: #10b981;
+    }
+    
+    /* SELETOR VISUAL DE CHATS RASPADOS */
+    .scraped-selector-box {
+      border: 1px solid #1e293b;
+      border-radius: 8px;
+      max-height: 160px;
+      overflow-y: auto;
+      margin-top: 6px;
+      background-color: #070d19;
+      display: none;
+    }
+    .scraped-option {
+      padding: 10px 12px;
+      font-size: 12.5px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #0f172a;
+    }
+    .scraped-option:hover {
+      background-color: #1e293b;
+      color: #10b981;
+    }
+    .scraped-type {
+      font-size: 9px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+    .scraped-type.contato {
+      background-color: rgba(16, 185, 129, 0.15);
+      color: #10b981;
+    }
+    .scraped-type.grupo {
+      background-color: rgba(59, 130, 246, 0.15);
+      color: #3b82f6;
+    }
+
+    /* LISTAS E TABELAS NO DASHBOARD */
+    .table-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .table-row {
+      background-color: #070d19;
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: border-color 0.2s;
+    }
+    .table-row:hover {
+      border-color: #334155;
+    }
+    .row-main {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+    }
+    .avatar-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #10b981 0%, #2563eb 100%);
+      color: #070d19;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+    .row-info {
+      flex: 1;
+    }
+    .row-info h4 {
+      margin: 0;
+      font-size: 13.5px;
+      color: #ffffff;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .row-info p {
+      margin: 4px 0 0 0;
+      font-size: 12px;
+      color: #94a3b8;
+      word-break: break-word;
+    }
+    .row-right {
+      text-align: right;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-left: 12px;
+    }
+    .row-time {
+      font-family: monospace;
+      font-size: 11px;
+      color: #94a3b8;
+      text-align: right;
+    }
+    .tag-badge {
+      font-size: 9px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: bold;
+      text-transform: uppercase;
+      color: #ffffff;
+    }
+    .tag-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background-color: #070d19;
+      margin-bottom: 8px;
+      font-size: 12px;
+      border: 1px solid #1e293b;
+    }
+    .tag-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 6px;
+    }
+    .empty-state {
+      text-align: center;
+      padding: 24px 12px;
+      color: #64748b;
+      font-size: 12px;
+      font-style: italic;
+    }
+    .btn-delete {
+      background: none;
+      border: none;
+      color: #ef4444;
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 500;
+      padding: 6px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-delete:hover {
+      background-color: rgba(239, 68, 68, 0.1);
+    }
+  </style>
+</head>
+<body>
+  
+  <!-- VIEW POPUP POPUP COMPACTO (320px) -->
+  <div id="popup-view">
+    <div class="header">
+      <div class="logo-box">K</div>
+      <div class="title-area">
+        <h1>Kerigma_WA</h1>
+        <p>Automação Ética & Anti-Ban</p>
+      </div>
+    </div>
+
+    <div class="status-badge">
+      <div class="status-dot"></div>
+      <span>Extensão Ativa localmente</span>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div id="stat-scheduled" class="stat-val">0</div>
+        <div class="stat-lbl">Agendadas</div>
+      </div>
+      <div class="stat-card">
+        <div id="stat-sent" class="stat-val font-bold" style="color: #10b981">0</div>
+        <div class="stat-lbl">Enviadas com Sucesso</div>
+      </div>
+    </div>
+
+    <!-- BOTÃO PARA ABRIR O PAINEL EM TELA CHEIA -->
+    <button id="btn-full-screen" class="btn btn-primary">
+      Painel em Tela Cheia ↗
+    </button>
+
+    <!-- BOTÃO PARA ABRIR O WHATSAPP WEB -->
+    <button id="btn-open-wa" class="btn btn-secondary">
+      Abrir WhatsApp Web
+    </button>
+
+    <div class="footer">
+      100% Client-Side • Apache 2.0
+    </div>
+  </div>
+
+  <!-- VIEW DASHBOARD EM TELA CHEIA -->
+  <div id="dashboard-view">
+    <div class="dashboard-header">
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <div class="logo-box" style="width: 40px; height: 40px; font-size: 20px;">K</div>
+        <div>
+          <h1 style="margin: 0; font-size: 22px; font-weight: bold; color: #ffffff;">Kerigma_WA</h1>
+          <p style="margin: 0; font-size: 11px; color: #94a3b8;">Painel de Controle Integrado & Agendador Local</p>
+        </div>
+      </div>
+      <div style="display: flex; gap: 10px;">
+        <button id="btn-dash-open-wa" class="btn btn-secondary" style="padding: 8px 16px; font-size: 12px; width: auto; border-radius: 8px; margin: 0;">
+          Abrir WhatsApp Web
+        </button>
+      </div>
+    </div>
+
+    <div class="grid-container">
+      
+      <!-- COLUNA ESQUERDA: AGENDADOR & ETIQUETAS -->
+      <div class="left-col">
+        
+        <!-- CARD: PROGRAMAR DISPARO -->
+        <div class="card">
+          <h2 class="card-title">
+            <svg style="width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2;" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+            Agendar Novo Disparo
+          </h2>
+          
+          <form id="form-schedule">
+            <div class="form-group" style="position: relative;">
+              <label for="dash-recipient">Seletor de Destinatário (Contatos Raspados do WhatsApp Web)</label>
+              <input type="text" id="dash-recipient" class="form-control" placeholder="Selecione na lista ou digite o nome/número..." required autocomplete="off">
+              
+              <!-- Seletor Visual Integrado -->
+              <div id="scraped-selector-container" class="scraped-selector-box">
+                <!-- Injetado via Javascript -->
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="dash-message">Conteúdo da Mensagem</label>
+              <textarea id="dash-message" class="form-control" rows="4" placeholder="Escreva a mensagem que deseja programar..." required></textarea>
+            </div>
+
+            <div class="form-group" style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 12px;">
+              <div>
+                <label for="dash-time">Horário de Disparo</label>
+                <input type="datetime-local" id="dash-time" class="form-control" required>
+              </div>
+              <div>
+                <label for="dash-tag">Etiqueta de Classificação</label>
+                <select id="dash-tag" class="form-control">
+                  <option value="">Sem etiqueta</option>
+                  <!-- Injetado via Javascript -->
+                </select>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="margin-top: 10px; width: 100%;">
+              Programar Agendamento Local
+            </button>
+          </form>
+        </div>
+
+        <!-- CARD: GERENCIAR ETIQUETAS -->
+        <div class="card">
+          <h2 class="card-title">
+            <svg style="width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2;" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
+            Gerenciar Etiquetas
+          </h2>
+          
+          <form id="form-tag" style="display: flex; gap: 8px; margin-bottom: 12px;">
+            <input type="text" id="tag-name" class="form-control" placeholder="Ex: Urgente, Retorno..." required style="flex: 2; padding: 8px 10px;">
+            <select id="tag-color" class="form-control" style="flex: 1.2; padding: 8px 10px;">
+              <option value="#2563eb">Azul</option>
+              <option value="#10b981">Verde</option>
+              <option value="#f59e0b">Laranja</option>
+              <option value="#ef4444">Vermelho</option>
+              <option value="#8b5cf6">Roxo</option>
+            </select>
+            <button type="submit" class="btn btn-primary" style="width: auto; padding: 8px 16px; margin: 0;">
+              Criar
+            </button>
+          </form>
+          
+          <div id="tag-list-container" style="max-height: 140px; overflow-y: auto; padding-right: 4px;">
+            <!-- Injetado via Javascript -->
+          </div>
+        </div>
+
+      </div>
+
+      <!-- COLUNA DIREITA: CALENDÁRIO & HISTÓRICO -->
+      <div class="right-col">
+        
+        <!-- CARD: CALENDÁRIO DA FILA -->
+        <div class="card">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 1px solid #1e293b; padding-bottom: 10px;">
+            <h2 class="card-title" style="margin: 0; border: none; padding: 0;">
+              <svg style="width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2;" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+              Calendário de Agendamentos (Fila Local)
+            </h2>
+            <span id="dash-queue-count" style="font-size: 11px; background-color: #1e293b; border: 1px solid #334155; color: #94a3b8; padding: 4px 10px; border-radius: 6px; font-family: monospace;">0 pendentes</span>
+          </div>
+          
+          <div id="queue-container" class="table-list" style="max-height: 280px; overflow-y: auto; padding-right: 4px;">
+            <!-- Injetado via Javascript -->
+          </div>
+        </div>
+
+        <!-- CARD: HISTÓRICO DE DISPAROS -->
+        <div class="card">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 1px solid #1e293b; padding-bottom: 10px;">
+            <h2 class="card-title" style="margin: 0; border: none; padding: 0;">
+              <svg style="width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2;" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+              Histórico de Envios Realizados (Sucesso)
+            </h2>
+            <span id="dash-history-count" style="font-size: 11px; background-color: rgba(16,185,129,0.1); color: #10b981; border: 1px solid rgba(16,185,129,0.2); padding: 4px 10px; border-radius: 6px; font-family: monospace;">0 enviados</span>
+          </div>
+          
+          <div id="history-container" class="table-list" style="max-height: 280px; overflow-y: auto; padding-right: 4px;">
+            <!-- Injetado via Javascript -->
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

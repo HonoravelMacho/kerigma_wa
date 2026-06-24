@@ -1,0 +1,6 @@
+{
+  "name": "Kerigma_WA Extension & Simulator",
+  "description": "Guia interativo, simulador anti-ban e códigos completos para a extensão Chrome de agendamento ético Kerigma_WA.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

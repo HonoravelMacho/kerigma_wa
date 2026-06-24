@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Kerigma_WA",
+  "version": "1.0.0",
+  "description": "Agendamento local e ético de mensagens para WhatsApp Web (Anti-Ban).",
+  "permissions": [
+    "storage",
+    "alarms",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://web.whatsapp.com/*"
+  ],
+  "background": {
+    "service_worker": "background/background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://web.whatsapp.com/*"],
+      "js": ["content/injector.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup/popup.html"
+  }
+}
