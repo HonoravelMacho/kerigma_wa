@@ -21,7 +21,7 @@ Este projeto nasceu com uma filosofia estritamente **não-comercial** e de **uti
 
 Para proteger o número do usuário contra suspensões temporárias ou definitivas do WhatsApp, o Kerigma_WA adota práticas rigorosas de simulação humana:
 
-* **Fila com Delay Randômico e Seguro:** Cada disparo agendado aplica um atraso dinâmico de **5 a 11 segundos** antes de digitar e enviar, quebrando qualquer padrão heurístico de automação robótica.
+* **Fila com Delay Randômico e Seguro:** Cada disparo agendado aplica um atraso dinâmico de e configuravel antes de digitar e enviar, quebrando qualquer padrão heurístico de automação robótica.
 * **Simulação de Digitação Real:** Em vez de inserções bruscas, o texto é injetado simulando as propriedades de entrada reais do teclado no DOM do WhatsApp Web (`insertText`), preservando o ciclo de eventos do React interno do WhatsApp.
 * **Processamento Retroativo Ativo (Fila Offline):** Se você agendar uma mensagem e o seu notebook for desligado, o Kerigma_WA detecta essas mensagens pendentes atrasadas assim que você ligar o computador e abrir a aba do WhatsApp Web, realizando a entrega automática e sequencial de forma transparente.
 * **Keep-Alive (Heartbeat):** Sistema de batimento cardíaco periódico que impede o Service Worker do Chrome de entrar em suspensão profunda enquanto houver disparos aguardando na fila.
